@@ -1,5 +1,6 @@
 import Filters from '../../components/Filters/Filters'
-import css from './Main.module.scss'
+import Products from '../../components/Products/Products'
+import './Main.module.scss'
 
 const Main = () => {
   return (
@@ -7,7 +8,9 @@ const Main = () => {
       <aside>
         <Filters />
       </aside>
-      <article>f</article>
+      <section>
+        <Products />
+      </section>
     </main>
   )
 }
