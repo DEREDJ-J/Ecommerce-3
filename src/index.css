@@ -5,6 +5,8 @@
 }
 
 body {
+  --page-width: 80%;
+
   font-family: 'Arial', sans-serif;
 }
 

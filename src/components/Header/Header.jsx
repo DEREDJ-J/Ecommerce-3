@@ -1,4 +1,4 @@
-import css from './Header.module.css'
+import css from './Header.module.scss'
 import logo from '/logo.svg'
 import { icons } from '../../assets/icons'
 
@@ -7,7 +7,7 @@ const Header = () => {
     <header>
       <div className={css.headerBody}>
         <div className={css.logoNav}>
-          <img src={logo} alt="logo" />
+          <img src={logo} alt="logo" className={css.logo} />
           <nav>
             <ul>
               <li>
