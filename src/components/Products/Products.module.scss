@@ -1,0 +1,53 @@
+.products {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+
+  .info {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    span{
+      font-size: 13px;
+      color: grey;
+    }
+  }
+
+  .listProducts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    place-content: center;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 24px;
+
+      div {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .brand {
+          color: grey;
+          font-size: 12px;
+        }
+
+        h5 {
+          font-size: 16px;
+        }
+
+        .price {
+          font-size: 20px;
+        }
+
+
+      }
+    }
+  }
+}
+
