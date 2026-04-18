@@ -1,3 +1,4 @@
+import { Button } from '../Button/Button'
 import { Select } from '../Select/Select'
 import css from './Filters.module.scss'
 
@@ -13,7 +14,7 @@ const Filters = () => {
           <input type="text" inputMode="numeric" placeholder="5000" />
         </div>
       </div>
-      <button>Apply Filters</button>
+      <Button>Apply Filters</Button>
     </div>
   )
 }
