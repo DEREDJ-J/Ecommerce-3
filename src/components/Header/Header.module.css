@@ -1,0 +1,50 @@
+header {
+  display: flex;
+  width: 100%;
+  padding: 14px 0;
+  border-bottom: 1px solid rgb(220, 220, 220);
+}
+
+header .headerBody {
+  width: 80%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logoNav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logoNav nav ul li .link {
+  color: black;
+  opacity: 0.5;
+  font-size: 14px;
+}
+
+.logoNav nav ul li .active {
+  color: black;
+  opacity: 1;
+  font-size: 14px;
+}
+
+ul {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+ul li button {
+  width: 20px;
+  height: 20px;
+}
+
+ul li button svg {
+  stroke: black;
+  stroke-width: 1.5px;
+  width: 100%;
+  height: 100%;
+}
