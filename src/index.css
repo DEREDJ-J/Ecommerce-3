@@ -6,6 +6,8 @@
 
 body {
   --page-width: 80%;
+  --border-gray: 1px solid rgb(220, 220, 220);
+  --border-input: 1px solid rgb(0 0 0 / 0.1);
 
   font-family: 'Arial', sans-serif;
 }

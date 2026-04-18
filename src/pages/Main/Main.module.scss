@@ -1,0 +1,16 @@
+main {
+  --section-gap: 16px;
+  
+  width: var(--page-width);
+  margin: var(--section-gap) auto 0;
+  display: flex;
+  gap: var(--section-gap);
+  
+  aside {
+    width: 20%;
+  }
+  
+  article {
+    width: 100%;
+  }
+}
