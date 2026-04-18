@@ -1,0 +1,17 @@
+.select {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  label {
+    text-wrap: nowrap;
+    white-space: nowrap;
+    width: fit-content;
+  }
+
+  &.row {
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+  }
+}

@@ -1,17 +1,11 @@
+import { Select } from '../Select/Select'
 import css from './Filters.module.scss'
 
 const Filters = () => {
   return (
     <div aria-label="filters" className={css.filters}>
       <h4>Filters</h4>
-      <div className={css.brand}>
-        <label>Brand</label>
-        <select>
-          <option>Не</option>
-          <option>Бренд 1</option>
-          <option>Бренд 2</option>
-        </select>
-      </div>
+      <Select label={'Brand'} options={['Не', 'Бренд 1', 'Бренд 2']} />
       <div className={css.priceRange}>
         <label>Price Range</label>
         <div>
