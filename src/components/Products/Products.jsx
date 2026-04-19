@@ -58,7 +58,7 @@ const ProductCard = ({ product }) => {
           </div>
           <div>
             <span className={css.price}>{normalizedPrice}</span>
-            <Button>Add to cart</Button>
+            <Button appearance={1}>Add to cart</Button>
           </div>
         </div>
       </button>
