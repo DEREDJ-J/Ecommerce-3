@@ -9,45 +9,83 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    
-    span{
+
+    span {
       font-size: 13px;
       color: grey;
     }
   }
 
   .listProducts {
+    --border-radius: 8px;
+
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
     place-content: center;
 
     li {
       display: flex;
       flex-direction: column;
-      padding: 12px;
-      gap: 24px;
+      border: var(--border-gray);
+      border-radius: var(--border-radius);
+      position: relative;
+      cursor: default;
+      transition: all 100ms ease-in;
+      background-color: white;
+      
+      &:hover, &:focus-within {
+        box-shadow: 0 2px 6px 1px rgba(0, 0, 0, 0.2);
+      }
 
-      div {
+      .specialOffer {
+        font-size: 12px;
+        color: white;
+        background-color: #D4183D;
+        width: fit-content;
+        border-radius: 4px;
+        padding: 4px 6px;
+        position: absolute;
+        top: 8px;
+        left: 8px;
+      }
+
+      .cardContentWrapper {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        padding: 14px;
+        gap: 20px;
 
-        .brand {
-          color: grey;
-          font-size: 12px;
+        div {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+
+          .brand {
+            color: grey;
+            font-size: 12px;
+          }
+
+          h5 {
+            text-wrap: nowrap;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 16px;
+          }
+
+          .price {
+            font-size: 20px;
+          }
         }
+      }
 
-        h5 {
-          font-size: 16px;
-        }
-
-        .price {
-          font-size: 20px;
-        }
-
-
+      img {
+        height: 260px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
       }
     }
   }
 }
-

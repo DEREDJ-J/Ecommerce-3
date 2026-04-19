@@ -37,19 +37,30 @@ const ProductCard = ({ product }) => {
   const { id, category, brand, model, price, images, isSpecialOffer } = product
 
   const normalizedPrice = normalizePrice(price)
+  const firstImage = images[0]
 
   return (
     <li>
-      <div>
-        <span className={css.brand}>{brand}</span>
-        <h5>{model}</h5>
-      </div>
-      <div>
-        <span className={css.price}>{normalizedPrice}</span>
-        <Button>Add to cart</Button>
-      </div>
+      <button>
+        {isSpecialOffer && <SpecialOfferBar />}
+        <img src={firstImage}></img>
+        <div className={css.cardContentWrapper}>
+          <div>
+            <span className={css.brand}>{brand}</span>
+            <h5>{model}</h5>
+          </div>
+          <div>
+            <span className={css.price}>{normalizedPrice}</span>
+            <Button>Add to cart</Button>
+          </div>
+        </div>
+      </button>
     </li>
   )
+}
+
+const SpecialOfferBar = () => {
+  return <span className={css.specialOffer}>Special Offer</span>
 }
 
 function normalizePrice(price) {
