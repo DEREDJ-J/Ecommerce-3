@@ -65,7 +65,7 @@ header {
           height: 100%;
         }
 
-        &:focus {
+        &:focus, &:hover {
           transform: scale(1.1);
           background-color: rgba(0, 0, 0, 0.15);
           }
