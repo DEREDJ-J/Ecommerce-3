@@ -3,9 +3,9 @@ import { useState } from 'react'
 import { Select } from '../Select/Select'
 import css from './Products.module.scss'
 import { products } from '../../data/products'
-import { Button, CountingButton } from '../Button/Button'
+import { CountingButton } from '../Button/Button'
 import { formatPrice } from '../../utils/format'
-import { icons } from '../../assets/icons'
+import { ImageSlider } from '../Slider/Slider'
 
 const Products = () => {
   return (
@@ -39,20 +39,23 @@ const ListProducts = () => {
 
 const ProductCard = ({ product }) => {
   const [isHovered, setIsHovered] = useState(false)
-
   const { brand, model, price, images, isSpecialOffer } = product
 
   const normalizedPrice = formatPrice(price)
-  const firstImage = images[0]
 
   return (
     <li onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
-      {isSpecialOffer && <SpecialOfferBar />}
-      {isHovered && <LikeButton />}
-      <img src={firstImage}></img>
+      <ImageSlider
+        isSpecialOffer={isSpecialOffer}
+        isHovered={isHovered}
+        setIsHovered={setIsHovered}
+        images={images}
+      />
       <div className={css.cardContentWrapper}>
         <div className={css.cardSection}>
-          <span className={css.brand}>{brand}</span>
+          <span className={css.brand}>
+            {brand} {images.length}
+          </span>
           <h5>{model}</h5>
         </div>
         <div className={css.cardSection}>
@@ -62,27 +65,6 @@ const ProductCard = ({ product }) => {
       </div>
     </li>
   )
-}
-
-const SpecialOfferBar = () => {
-  return <span className={css.specialOffer}>Special Offer</span>
-}
-
-const LikeButton = () => {
-  const [isLiked, setIsLiked] = useState(false)
-
-  return (
-    <button onClick={() => setIsLiked((prev) => !prev)} className={constructClassname(isLiked)}>
-      {icons.heart()}
-    </button>
-  )
-}
-
-const constructClassname = (isLiked) => {
-  if (isLiked) {
-    return css.likeButton + ' ' + css.isLiked
-  }
-  return css.likeButton
 }
 
 export default Products

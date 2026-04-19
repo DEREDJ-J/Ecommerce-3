@@ -5,6 +5,7 @@
   font-size: 14px;
   cursor: pointer;
   transition: all 0.1s ease-in-out;
+  user-select: none;
 
   &:focus {
     box-shadow:  0 0 0 5px hsla(0, 0%, 0%, 0.15);
@@ -46,11 +47,11 @@
   justify-content: space-between;
 
   button {
-    --button-size: 20px;
+    --button-size: 18px;
 
     display: block;
     font-size: 18px;
-
+    
     width: var(--button-size);
     height: var(--button-size);
   }
