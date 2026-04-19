@@ -2,7 +2,11 @@ import css from './Header.module.scss'
 import logo from '/logo.svg'
 import { icons } from '../../assets/icons'
 
+import { useCategory } from '../../context/category.ctx'
+
 const Header = () => {
+  const { category, setCategory } = useCategory()
+
   return (
     <header>
       <div className={css.headerBody}>
@@ -11,19 +15,28 @@ const Header = () => {
           <nav>
             <ul>
               <li>
-                <a href="#" className={css.link + ' ' + css.active}>
+                <button
+                  onClick={() => setCategory('tv')}
+                  className={constructClassname('tv', category)}
+                >
                   TV
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#" className={css.link}>
+                <button
+                  onClick={() => setCategory('phone')}
+                  className={constructClassname('phone', category)}
+                >
                   Phone
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#" className={css.link}>
+                <button
+                  onClick={() => setCategory('laptop')}
+                  className={constructClassname('laptop', category)}
+                >
                   Laptop
-                </a>
+                </button>
               </li>
             </ul>
           </nav>
@@ -39,6 +52,13 @@ const Header = () => {
       </div>
     </header>
   )
+}
+
+const constructClassname = (category, state) => {
+  if (category === state) {
+    return `${css.button} ${css.active}`
+  }
+  return css.button
 }
 
 export default Header

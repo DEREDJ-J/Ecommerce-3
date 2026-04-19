@@ -1,12 +1,10 @@
-import { useContext } from 'react'
-import { useMemo } from 'react'
-import { createContext } from 'react'
+import { useContext, useMemo, createContext, useState } from 'react'
 
 const CategoryContext = createContext(null)
 
 export const CategoryContextProvider = ({ children }) => {
   // "tv" | "laptop" | "phone"
-  const [category, setCategory] = useState()
+  const [category, setCategory] = useState('tv')
 
   const categoryValue = useMemo(() => ({ category, setCategory }), [category, setCategory])
 

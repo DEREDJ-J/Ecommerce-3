@@ -23,22 +23,22 @@ header {
         cursor: pointer;
       }
 
-      .link {
+      .button {
         cursor: pointer;
         color: black;
         opacity: 0.5;
         font-size: 14px;
 
         &:focus {
-        border-bottom: 2px black solid;
-        font-weight: bold;
+          border-bottom: 2px black solid;
+          font-weight: bold;
         }
-        
 
         &.active {
           color: black;
           opacity: 1;
           font-size: 14px;
+          font-weight: bold;
         }
       }
     }
@@ -48,7 +48,7 @@ header {
       align-items: center;
       gap: var(--gap);
 
-      button {
+      .icon {
         width: 20px;
         height: 20px;   
         cursor: pointer;
@@ -69,7 +69,6 @@ header {
           transform: scale(1.1);
           background-color: rgba(0, 0, 0, 0.15);
           }
-          
       }
     }
   }

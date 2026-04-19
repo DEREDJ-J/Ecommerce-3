@@ -7,6 +7,8 @@ import { CountingButton } from '../Button/Button'
 import { formatPrice } from '../../utils/format'
 import { ImageSlider } from '../Slider/Slider'
 
+import { useCategory } from '../../context/category.ctx'
+
 const Products = () => {
   return (
     <div className={css.products}>
@@ -26,10 +28,12 @@ const Info = () => {
 }
 
 const ListProducts = () => {
+  const { category } = useCategory()
+
   return (
     <ul className={css.listProducts}>
       {products
-        .filter((product) => product.category === 'tv')
+        .filter((product) => product.category === category)
         .map((product) => {
           return <ProductCard key={product.id} product={product} />
         })}
