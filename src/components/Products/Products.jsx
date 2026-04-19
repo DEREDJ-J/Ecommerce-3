@@ -1,7 +1,11 @@
+import { useState } from 'react'
+
 import { Select } from '../Select/Select'
 import css from './Products.module.scss'
 import { products } from '../../data/products'
 import { Button } from '../Button/Button'
+import { formatPrice } from '../../utils/format'
+import { icons } from '../../assets/icons'
 
 const Products = () => {
   return (
@@ -34,15 +38,18 @@ const ListProducts = () => {
 }
 
 const ProductCard = ({ product }) => {
-  const { id, category, brand, model, price, images, isSpecialOffer } = product
+  const [isHovered, setIsHovered] = useState(false)
 
-  const normalizedPrice = normalizePrice(price)
+  const { brand, model, price, images, isSpecialOffer } = product
+
+  const normalizedPrice = formatPrice(price)
   const firstImage = images[0]
 
   return (
     <li>
-      <button>
+      <button onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
         {isSpecialOffer && <SpecialOfferBar />}
+        {isHovered && <LikeButton />}
         <img src={firstImage}></img>
         <div className={css.cardContentWrapper}>
           <div>
@@ -63,17 +70,21 @@ const SpecialOfferBar = () => {
   return <span className={css.specialOffer}>Special Offer</span>
 }
 
-function normalizePrice(price) {
-  if (price == null || price === '') {
-    return ''
+const LikeButton = () => {
+  const [isLiked, setIsLiked] = useState(false)
+
+  return (
+    <button onClick={() => setIsLiked((prev) => !prev)} className={constructClassname(isLiked)}>
+      {icons.heart()}
+    </button>
+  )
+}
+
+const constructClassname = (isLiked) => {
+  if (isLiked) {
+    return css.likeButton + ' ' + css.isLiked
   }
-  const num = typeof price === 'number' ? price : Number(String(price).replace(/,/g, '').trim())
-  if (!Number.isFinite(num) || num < 0) {
-    return ''
-  }
-  const whole = Math.floor(num)
-  const withCommas = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
-  return `$${withCommas}`
+  return css.likeButton
 }
 
 export default Products
