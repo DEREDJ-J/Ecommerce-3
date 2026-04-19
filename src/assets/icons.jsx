@@ -38,8 +38,25 @@ export const icons = {
       <path
         d="M12.0001 8.00001C12.9934 7.02667 14.0001 5.86001 14.0001 4.33334C14.0001 3.36088 13.6138 2.42825 12.9261 1.74061C12.2385 1.05298 11.3059 0.666672 10.3334 0.666672C9.16008 0.666672 8.33341 1.00001 7.33341 2.00001C6.33341 1.00001 5.50675 0.666672 4.33341 0.666672C3.36095 0.666672 2.42832 1.05298 1.74069 1.74061C1.05306 2.42825 0.666748 3.36088 0.666748 4.33334C0.666748 5.86667 1.66675 7.03334 2.66675 8.00001L7.33341 12.6667L12.0001 8.00001Z"
         strokeLinecap="round"
-        sstrokeLinejoin="round"
+        strokeLinejoin="round"
       />
+    </svg>
+  ),
+
+  clock: () => (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M10.0001 18.3333C14.6025 18.3333 18.3334 14.6024 18.3334 9.99999C18.3334 5.39762 14.6025 1.66666 10.0001 1.66666C5.39771 1.66666 1.66675 5.39762 1.66675 9.99999C1.66675 14.6024 5.39771 18.3333 10.0001 18.3333Z"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M10 5V10L13.3333 11.6667" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  cross: () => (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 4L4 12" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4 4L12 12" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
 }

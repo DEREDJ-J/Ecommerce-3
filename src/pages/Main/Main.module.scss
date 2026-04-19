@@ -7,6 +7,9 @@ main {
   gap: var(--section-gap);
   
   aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
     width: 20%;
   }
   
