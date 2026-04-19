@@ -19,10 +19,14 @@ const Products = () => {
 }
 
 const Info = () => {
+  const { category } = useCategory()
+
+  const filteredProductsAmount = products.filter((el) => el.category === category).length
+
   return (
     <div className={css.info}>
-      <span>8 products</span>
-      <Select direction="row" label={'Sort by:'} options={['', 'По возрастанию', 'По убыванию']} />
+      <span>{filteredProductsAmount} products</span>
+      <Select direction="row" label={'Sort by:'} options={['', 'By brand', 'By price']} />
     </div>
   )
 }
