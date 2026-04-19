@@ -6,27 +6,52 @@
   cursor: pointer;
   transition: all 0.1s ease-in-out;
 
+  &:focus {
+    box-shadow:  0 0 0 5px hsla(0, 0%, 0%, 0.15);
+  }
+
   &.appearance1 {
     background-color: #030213;
     color:  #ECEEF2;
+
+    &:hover {
+      background-color: #232328;
+    }
+    
+    &:active {
+      background-color: #333338;
+      transform: scale(0.95);
+    }
   }
 
   &.appearance2 {
     background-color: #ECEEF2;
     color: #030213;
-  }
   
-
-  &:focus {
-    box-shadow:  0 0 0 5px hsla(0, 0%, 0%, 0.15);
-  }
-
-  &:hover {
-    background-color: #232328;
+    &:hover {
+      background-color: #dadde3;
+    }
     
+    &:active {
+      background-color: #dadde3;
+      transform: scale(0.95);
+    }
   }
-  &:active {
-    background-color: #333338;
-    transform: scale(0.95);
+}
+
+.countingButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  button {
+    --button-size: 20px;
+
+    display: block;
+    font-size: 18px;
+
+    width: var(--button-size);
+    height: var(--button-size);
   }
 }

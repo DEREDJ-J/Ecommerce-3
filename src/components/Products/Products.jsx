@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Select } from '../Select/Select'
 import css from './Products.module.scss'
 import { products } from '../../data/products'
-import { Button } from '../Button/Button'
+import { Button, CountingButton } from '../Button/Button'
 import { formatPrice } from '../../utils/format'
 import { icons } from '../../assets/icons'
 
@@ -46,22 +46,20 @@ const ProductCard = ({ product }) => {
   const firstImage = images[0]
 
   return (
-    <li>
-      <button onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
-        {isSpecialOffer && <SpecialOfferBar />}
-        {isHovered && <LikeButton />}
-        <img src={firstImage}></img>
-        <div className={css.cardContentWrapper}>
-          <div>
-            <span className={css.brand}>{brand}</span>
-            <h5>{model}</h5>
-          </div>
-          <div>
-            <span className={css.price}>{normalizedPrice}</span>
-            <Button appearance={1}>Add to cart</Button>
-          </div>
+    <li onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
+      {isSpecialOffer && <SpecialOfferBar />}
+      {isHovered && <LikeButton />}
+      <img src={firstImage}></img>
+      <div className={css.cardContentWrapper}>
+        <div className={css.cardSection}>
+          <span className={css.brand}>{brand}</span>
+          <h5>{model}</h5>
         </div>
-      </button>
+        <div className={css.cardSection}>
+          <span className={css.price}>{normalizedPrice}</span>
+          <CountingButton>Add to cart</CountingButton>
+        </div>
+      </div>
     </li>
   )
 }
