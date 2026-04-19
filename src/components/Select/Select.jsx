@@ -6,8 +6,8 @@ export const Select = ({ label, options, direction = 'column' }) => {
     <div className={constructClassname(direction)}>
       <label>{label}</label>
       <select>
-        {options.map((el) => (
-          <option>{el}</option>
+        {options.map((el, i) => (
+          <option key={el + i}>{el}</option>
         ))}
       </select>
     </div>
