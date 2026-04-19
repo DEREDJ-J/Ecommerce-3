@@ -12,6 +12,12 @@ body {
   font-family: 'Arial', sans-serif;
 }
 
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 a,
 button,
 input,

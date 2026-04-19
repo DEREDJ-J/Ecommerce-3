@@ -1,0 +1,91 @@
+footer {
+  width: 100%;
+  margin-top: 12px;
+  border-top: var(--border-gray);
+
+  .footerContent{
+    display: flex;
+    flex-direction: column;
+    width: var(--page-width);
+    margin: 0 auto;
+    display: flex;
+
+    .upperSide {
+      width: 100%;
+      display: flex;
+      padding: 32px 0;
+    }
+
+    .copyright {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 32px 0;
+      border-top: var(--border-gray);
+
+      span {
+        color: grey;
+        font-size: 14px;
+      }
+    }
+  }
+
+
+
+  .linkSection {
+    --gap: 16px;
+
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--gap);
+
+    h5 {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+       
+      li {
+        display: flex;
+
+        a{
+          font-size: 14px;
+          color: grey;
+        }
+      }
+    }
+    
+  }
+
+  .newsletter {
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    h5 {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    label {
+      font-size: 14px;
+          color: grey;
+    }
+
+    div {
+      display:flex;
+      gap: 8px;
+
+      input {
+        font-size: 14px;
+      }
+    }
+  }
+}
