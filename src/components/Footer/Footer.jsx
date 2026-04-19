@@ -54,8 +54,8 @@ const LinksSection = ({ title, links }) => {
     <div className={css.linkSection}>
       <h5>{title}</h5>
       <ul>
-        {links.map((link) => (
-          <li>
+        {links.map((link, i) => (
+          <li key={link + i.toString()}>
             <a href={link.to}>{link.text}</a>
           </li>
         ))}
