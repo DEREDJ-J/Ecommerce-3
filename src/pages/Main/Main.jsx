@@ -3,15 +3,15 @@ import Products from '../../components/Products/Products'
 import SpecialDeal from '../../components/SpecialDeal/SpecialDeal'
 import './Main.module.scss'
 
-const Main = () => {
+const Main = ({ category, setCategory, cart, setCart }) => {
   return (
     <main>
       <aside>
-        <Filters />
+        <Filters category={category} setCategory={setCategory} />
         <SpecialDeal />
       </aside>
       <section>
-        <Products />
+        <Products category={category} cart={cart} setCart={setCart} />
       </section>
     </main>
   )

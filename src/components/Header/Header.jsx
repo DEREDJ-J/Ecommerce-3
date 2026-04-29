@@ -3,34 +3,29 @@ import logo from '/logo.svg'
 import { icons } from '../../assets/icons'
 
 const Header = ({ category, setCategory, pageType, setPageType, cart }) => {
-  const handleCategoryClick = (newCategory) => {
-    setCategory(newCategory)
-    setPageType('listing')
-  }
-
-  const handleLogoClick = () => {
-    setCategory('tv')
-    setPageType('listing')
-  }
-
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0)
 
   return (
-    <header className={css.header}>
+    <header>
       <div className={css.headerBody}>
         <div className={css.logoNav}>
           <img
             src={logo}
             alt="logo"
             className={css.logo}
-            onClick={handleLogoClick}
-            style={{ cursor: 'pointer' }}
+            onClick={() => {
+              setCategory('tv')
+              setPageType('listing')
+            }}
           />
           <nav>
             <ul>
               <li>
                 <button
-                  onClick={() => handleCategoryClick('tv')}
+                  onClick={() => {
+                    setCategory('tv')
+                    setPageType('listing')
+                  }}
                   className={constructClassname('tv', category, pageType)}
                 >
                   TV
@@ -38,7 +33,10 @@ const Header = ({ category, setCategory, pageType, setPageType, cart }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleCategoryClick('phone')}
+                  onClick={() => {
+                    setCategory('phone')
+                    setPageType('listing')
+                  }}
                   className={constructClassname('phone', category, pageType)}
                 >
                   Phone
@@ -46,7 +44,10 @@ const Header = ({ category, setCategory, pageType, setPageType, cart }) => {
               </li>
               <li>
                 <button
-                  onClick={() => handleCategoryClick('laptop')}
+                  onClick={() => {
+                    setCategory('laptop')
+                    setPageType('listing')
+                  }}
                   className={constructClassname('laptop', category, pageType)}
                 >
                   Laptop
@@ -55,11 +56,30 @@ const Header = ({ category, setCategory, pageType, setPageType, cart }) => {
             </ul>
           </nav>
         </div>
-        <ul className={css.actions}>
+        <ul>
           <li>
-            <button className={css.icon} onClick={() => setPageType('cart')}>
+            <button
+              className={css.icon}
+              onClick={() => setPageType('cart')}
+              style={{ position: 'relative' }}
+            >
               {icons.cart()}
-              {cartCount > 0 && <span className={css.badge}>{cartCount}</span>}
+              {cartCount > 0 && (
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: '-5px',
+                    right: '-5px',
+                    background: 'red',
+                    color: 'white',
+                    borderRadius: '50%',
+                    padding: '2px 6px',
+                    fontSize: '10px',
+                  }}
+                >
+                  {cartCount}
+                </span>
+              )}
             </button>
           </li>
           <li>
